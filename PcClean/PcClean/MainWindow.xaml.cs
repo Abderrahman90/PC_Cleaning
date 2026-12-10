@@ -16,6 +16,7 @@ namespace PcClean
     {
         public DirectoryInfo winTemp;
         public DirectoryInfo appTemp;
+        
         public MainWindow()
         {
             InitializeComponent();
@@ -23,6 +24,7 @@ namespace PcClean
             appTemp = new DirectoryInfo(System.IO.Path.GetTempPath());
 
             _ = CheckActuAsync();  // ✅ Supprime l'avertissement, tâche lancée en arrière-plan ou au mieux, dans un `async void Window_Loaded` handler
+            
 
             //CheckActuAsync().ConfigureAwait(true); ConfigureAwait(true) retourne une Task mais vous ne l'attendez pas avec await 
             //Dans un constructeur(qui n'est pas async), cette ligne ne fait effectivement rien d'utile
@@ -78,6 +80,91 @@ namespace PcClean
                 Console.WriteLine($"Erreur générale: {e.Message}");
             }
         }
+        public string GetCurrentVersion()
+        {
+            return "1.0.0"; // à changer dynamiquement si besoin
+        }
+
+        public async Task CheckVersionAsync()
+{
+    string url2 = "http://localhost/testweb/version.txt";
+    
+    // Changer le texte du bouton pour indiquer la vérification
+    Button_Maj.Content = "Vérification...";
+    Button_Maj.IsEnabled = false;
+    
+    try
+    {
+        using HttpResponseMessage response = await client.GetAsync(url2);
+        response.EnsureSuccessStatusCode();
+        string serverVersion = await response.Content.ReadAsStringAsync();
+
+        if (string.IsNullOrWhiteSpace(serverVersion))
+        {
+            MessageBox.Show("Version serveur non disponible", 
+                          "Vérification de version", 
+                          MessageBoxButton.OK, 
+                          MessageBoxImage.Warning);
+            return;
+        }
+
+        // Nettoyer la version récupérée
+        serverVersion = serverVersion.Trim();
+        string currentVersion = GetCurrentVersion();
+
+        if (currentVersion != serverVersion)
+        {
+            var result = MessageBox.Show($"Une mise à jour est disponible !\n\n" + $"Version actuelle : v{currentVersion}\n" + $"Nouvelle version : {serverVersion}\n\n" + $"Voulez-vous télécharger la mise à jour ?", "Mise à jour disponible", MessageBoxButton.YesNo, MessageBoxImage.Information);
+                
+            if (result == MessageBoxResult.Yes)
+            {
+                // Ici vous pouvez ajouter la logique de téléchargement
+                // ou rediriger vers une page de téléchargement
+                try
+                {
+                    Process.Start(new ProcessStartInfo(url2)
+                    {
+                        UseShellExecute = true
+                    });
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Impossible d'ouvrir le lien de téléchargement: {ex.Message}",
+                                  "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        else
+        {
+            MessageBox.Show($"Votre application est à jour !\n\nVersion actuelle : v{currentVersion}",
+                          "Version à jour",
+                          MessageBoxButton.OK,
+                          MessageBoxImage.Information);
+        }
+    }
+    catch (HttpRequestException)
+    {
+        MessageBox.Show("Impossible de vérifier les mises à jour.\n\n" +
+                       "Vérifiez que le serveur WAMP est lancé et que la connexion internet fonctionne.",
+                       "Serveur indisponible",
+                       MessageBoxButton.OK,
+                       MessageBoxImage.Warning);
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show($"Une erreur est survenue lors de la vérification :\n\n{ex.Message}",
+                       "Erreur",
+                       MessageBoxButton.OK,
+                       MessageBoxImage.Error);
+    }
+    finally
+    {
+        // Remettre le bouton dans son état normal
+        Button_Maj.Content = "MISE À JOUR";
+        Button_Maj.IsEnabled = true;
+    }
+}
+        
         // on va crée une méthode pour calculer la taille d'un dossier 
         public long DirSize(DirectoryInfo dir)
         {
@@ -116,10 +203,11 @@ namespace PcClean
             }
 
         }
-        private void Button_Maj_Click(object sender, RoutedEventArgs e)
+        private async void Button_Maj_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Mise à jour éffectuée ! ", "Mise à jour", MessageBoxButton.OK, MessageBoxImage.Information);
+            await CheckVersionAsync();
         }
+
 
         private void Button_Histo_Click(object sender, RoutedEventArgs e)
         {

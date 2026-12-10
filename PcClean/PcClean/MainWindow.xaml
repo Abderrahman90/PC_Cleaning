@@ -24,9 +24,9 @@
         <Rectangle HorizontalAlignment="Left" Height="8" Stroke="Black" VerticalAlignment="Top" Width="1000" Fill="#FF898888" Margin="0,125,0,0" StrokeThickness="0" Grid.ColumnSpan="3"/>
         <!--Contenu de mon projet WPF-->
         <Button x:Name="btnClean" Content="&#xA;&#xA;NETTOYER" HorizontalAlignment="Left" Margin="16,133,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.436,-1.462" Height="246" Width="448" Background="#FF136573" BorderThickness="5,5,5,5" BorderBrush="White" Foreground="White" FontFamily="Agency FB" FontWeight="Bold" FontSize="22" Grid.ColumnSpan="2" Click="Button_Nettoyer_Click"/>
-        <Button Content="&#xA;&#xA;MISE A JOUR" HorizontalAlignment="Left" Margin="13,371,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.436,-1.462" Height="213" Width="454" Background="#FF136573" BorderThickness="5,5,5,5" BorderBrush="White" Foreground="White" FontFamily="Agency FB" FontWeight="Bold" FontSize="22" Grid.ColumnSpan="2" Click="Button_Maj_Click"/>
-        <Button Content="&#xA;&#xA;  HISTORIQUE" HorizontalAlignment="Center" Margin="0,133,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.436,-1.462" Height="241" Width="400" Background="#FF136573" BorderThickness="5,5,5,5" BorderBrush="White" Foreground="White" FontFamily="Agency FB" FontWeight="Bold" FontSize="22" Grid.Column="2" Click="Button_Histo_Click"/>
-        <Button Content="&#xA;&#xA;&#xA; SITE WEB" HorizontalAlignment="Center" Margin="0,363,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.436,-1.462" Height="221" Width="400" Background="#FF136573" BorderThickness="5,5,5,5" BorderBrush="White" Foreground="White" FontFamily="Agency FB" FontWeight="Bold" FontSize="22" Grid.Column="2" Click="Button_Web_Click"/>
+        <Button x:Name="Button_Maj" Content="&#xA;&#xA;MISE A JOUR" HorizontalAlignment="Left" Margin="13,371,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.436,-1.462" Height="213" Width="454" Background="#FF136573" BorderThickness="5,5,5,5" BorderBrush="White" Foreground="White" FontFamily="Agency FB" FontWeight="Bold" FontSize="22" Grid.ColumnSpan="2" Click="Button_Maj_Click"/>
+        <Button Content="HISTORIQUE" HorizontalAlignment="Center" Margin="0,133,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.436,-1.462" Height="241" Width="400" Background="#FF136573" BorderThickness="5,5,5,5" BorderBrush="White" Foreground="White" FontFamily="Agency FB" FontWeight="Bold" FontSize="22" Grid.Column="2" Click="Button_Histo_Click"/>
+        <Button Content="&#xA;&#xA;SITE WEB" HorizontalAlignment="Center" Margin="0,363,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.436,-1.462" Height="221" Width="400" Background="#FF136573" BorderThickness="5,5,5,5" BorderBrush="White" Foreground="White" FontFamily="Agency FB" FontWeight="Bold" FontSize="22" Grid.Column="2" Click="Button_Web_Click"/>
         <Image Grid.Column="2" Margin="168,396,161,201" Source="C:\Users\Master the Matrix\source\repos\PcClean\PcClean\web.png" Stretch="UniformToFill"/>
         <Image x:Name="broom2" Grid.Column="1" Margin="113,164,300,443" Source="/broom2.png" Stretch="UniformToFill"/>
         <Image x:Name="history" Grid.Column="2" Margin="178,166,158,437" Source="/history.png" Stretch="Uniform"/>
@@ -34,10 +34,10 @@
 
         <!--Footer-->
         <Rectangle HorizontalAlignment="Left" Height="98" Stroke="Black" VerticalAlignment="Top" Width="1000" Fill="#FF898888" Margin="0,592,0,0" StrokeThickness="0" Grid.ColumnSpan="3"/>
-        <Label Content="Copyright 2024 - Abde" HorizontalAlignment="Center" VerticalContentAlignment="Center" Margin="329,592,0,0" VerticalAlignment="Top" RenderTransformOrigin="-3.649,-1.242" Foreground="Black" FontFamily="Agency FB" FontSize="19" Width="172" Grid.Column="1" Height="32"/>
+        <Label Content="Copyright 2026 - Abde" HorizontalAlignment="Center" VerticalContentAlignment="Center" Margin="329,592,0,0" VerticalAlignment="Top" RenderTransformOrigin="-3.649,-1.242" Foreground="Black" FontFamily="Agency FB" FontSize="19" Width="172" Grid.Column="1" Height="32"/>
         <Rectangle x:Name="bandeauActu" HorizontalAlignment="Left" Height="50" Stroke="Black" VerticalAlignment="Top" Width="990" Fill="#FFDD5656" Margin="0,624,0,0" StrokeThickness="0" Visibility="Hidden" Grid.ColumnSpan="3"/>
         <Label x:Name="ActuTxt" 
-       Content="" 
+       Content="Vérification de l'actu" 
        Grid.Column="1" 
        Grid.ColumnSpan="2"
        Margin="0,630,0,0"
@@ -49,7 +49,12 @@
        FontWeight="Bold"
        FontSize="16"
        />
-        
+        <Label x:Name="VersionTxt" 
+       Content="Vérification de la version..."
+       Foreground="Gray"
+       Visibility="Collapsed"
+       HorizontalAlignment="Center"
+       VerticalAlignment="Center" />
 
 
     </Grid>
